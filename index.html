@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101126">
+  <title>Hello World — A Little Welcome</title>
+  <style>
+    :root { color-scheme: dark; --bg: #101126; --ink: #f7f5ff; --muted: #b5b7d4; --line: #ffffff24; --accent: #c3b5ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--bg); color: var(--ink); font-family: 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 15% 10%, #49368288, transparent 42%), radial-gradient(ellipse at 90% 85%, #13677b66, transparent 40%), linear-gradient(135deg, #15142e, #0c1627); }
+    .shell { min-height: 100vh; min-height: 100svh; max-width: 1440px; margin: auto; padding: clamp(22px, 5vw, 72px); display: flex; flex-direction: column; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; letter-spacing: .02em; }
+    .mark { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #b8a0ff, #6ce6dc); display: grid; place-items: center; color: #171332; font-size: 20px; }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    .toggle { border: 1px solid var(--line); background: #ffffff0b; border-radius: 100px; padding: 9px 16px; font-size: 13px; }
+    main { flex: 1; display: grid; place-items: center; padding: 48px 0; }
+    .card { width: min(100%, 1050px); position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 32px; background: linear-gradient(125deg, #ffffff12, #ffffff05); box-shadow: 0 30px 90px #05051955, inset 0 1px 0 #ffffff20; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; padding: clamp(28px, 5vw, 76px); gap: 12px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #b7a4ff44; border-radius: 100px; padding: 7px 12px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #7ce9d2; box-shadow: 0 0 12px #7ce9d2; }
+    h1 { margin: 22px 0 16px; font-size: clamp(52px, 8vw, 108px); line-height: .96; letter-spacing: -.075em; font-weight: 800; }
+    h1 span { display: block; background: linear-gradient(100deg, #c6a8ff, #88d8ff 75%, #7ce9d2); background-clip: text; -webkit-text-fill-color: transparent; }
+    p { color: var(--muted); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.65; max-width: 420px; margin: 0 0 26px; }
+    .action { border: 0; border-radius: 14px; padding: 14px 22px; background: linear-gradient(110deg, #c3adff, #8bdedc); color: #15152b; font-weight: 750; box-shadow: 0 8px 24px #8c87ff33; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #8ce9df; outline-offset: 4px; }
+    .art { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center; isolation: isolate; }
+    .halo { position: absolute; inset: 9%; background: #846dff; opacity: .23; filter: blur(42px); border-radius: 50%; }
+    .planet { width: 65%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 29% 23%, #f5dcff 0%, #bc9cff 22%, #775de3 46%, #304c9b 69%, #162a53 83%); box-shadow: inset -12px -14px 26px #0a153988, inset 3px 4px 12px #ffffff44, 0 0 45px #886dff55; }
+    .orbit { position: absolute; width: 96%; height: 34%; border: 2px solid #a8dfffaa; border-radius: 50%; transform: rotate(-27deg); box-shadow: 0 0 14px #85baff66; animation: float 6s ease-in-out infinite; }
+    .orbit::after { content: ''; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #a4f5e1; top: 7%; left: 18%; box-shadow: 0 0 16px #92ffe3; }
+    .star { position: absolute; color: #d1c6ff; font-size: 24px; animation: twinkle 3s ease-in-out infinite; }
+    .s1 { top: 9%; right: 18%; } .s2 { bottom: 12%; left: 13%; font-size: 16px; animation-delay: 1s; } .s3 { top: 23%; left: 9%; font-size: 12px; }
+    footer { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+    .light { --bg: #e9e7ff; --ink: #242044; --muted: #514b70; --line: #39315b29; --accent: #5942a6; color-scheme: light; }
+    .light::before { background: radial-gradient(ellipse at 15% 10%, #d0baff, transparent 45%), radial-gradient(ellipse at 90% 85%, #a8e7e6, transparent 42%), #eeedff; }
+    .light .card { background: #ffffff66; }
+    @keyframes float { 50% { transform: rotate(-23deg) translateY(-5px); } }
+    @keyframes twinkle { 50% { opacity: .45; transform: scale(.8); } }
+    @media (max-width: 700px) { .card { grid-template-columns: 1fr; } .art { max-width: 290px; justify-self: center; grid-row: 1; } h1 span { display: inline; } footer { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><div class="brand"><span class="mark" aria-hidden="true">✦</span> Welcome Studio</div><button class="toggle" id="theme" type="button" aria-pressed="false">☀ Light mode</button></header>
+    <main>
+      <section class="card" aria-labelledby="title">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> A new beginning</div>
+          <h1 id="title">Hello <span>World.</span></h1>
+          <p id="message" aria-live="polite">A little corner of the internet, made to say hello. Your next idea starts here.</p>
+          <button class="action" id="hello" type="button">Say hello <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="art" aria-hidden="true"><div class="halo"></div><div class="planet"></div><div class="orbit"></div><span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✧</span></div>
+      </section>
+    </main>
+    <footer><span>✦ &nbsp; Crafted with HTML &amp; CSS</span><span>Made for the web</span></footer>
+  </div>
+  <script>
+    const theme = document.getElementById('theme');
+    theme.addEventListener('click', () => {
+      const light = document.body.classList.toggle('light');
+      theme.setAttribute('aria-pressed', String(light));
+      theme.textContent = light ? '☾ Dark mode' : '☀ Light mode';
+    });
+    const greetings = ['Hello, explorer! Glad you stopped by.', 'A fresh idea is just around the corner.', 'Welcome to your little corner of the web.'];
+    let greetingIndex = 0;
+    document.getElementById('hello').addEventListener('click', () => {
+      document.getElementById('message').textContent = greetings[greetingIndex++ % greetings.length];
+    });
+  </script>
+</body>
+</html>
